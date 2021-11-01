@@ -1,0 +1,107 @@
+ <div class="col-md-9" id="content">
+
+      <p><strong>NOTE: These instructions are for people who want to contribute Go source code changes.
+If you just want to run pod, use the regular <a href="./Installing-Gpod">Installation Instructions</a>.</strong></p>
+
+<p>This document is the entry point for developers of the Go implementation of Pod.
+Developers here refer to the hands-on: who are interested in build, develop, debug, submit
+a bug report or pull request or contribute code to go-pod.</p>
+
+<h2 id="contributing">Contributing</h2>
+
+<p>Thank you for considering to help out with the source code! We welcome contributions from
+anyone on the internet, and are grateful for even the smallest of fixes!</p>
+
+<p>GitHub is used to track issues and contribute code, suggestions, feature requests or
+documentation.</p>
+
+<p>If you’d like to contribute to go-pod, please fork, fix, commit and send a pull
+request (PR) for the maintainers to review and merge into the main code base. If you wish
+to submit more complex changes though, please check up with the core devs in the
+go-pod <a href="https://discord.gg/invite/nthXNEv">Discord Server</a>. to ensure those changes are in line with the
+general philosophy of the project and/or get some early feedback. This can reduce your
+effort as well as speeding up our review and merge procedures.</p>
+
+<p>PRs need to be based on and opened against the <code class="language-plaintext highlighter-rouge">master</code> branch (unless by explicit
+agreement, you contribute to a complex feature branch).</p>
+
+<p>Your PR will be reviewed according to the <a href="./Code-Review-Guidelines">Code Review guidelines</a>.</p>
+
+<p>We encourage a PR early approach, meaning you create the PR the earliest even without the
+fix/feature. This will let core devs and other volunteers know you picked up an issue.
+These early PRs should indicate ‘in progress’ status.</p>
+
+<h2 id="building-and-testing">Building and Testing</h2>
+
+<p>We assume that you have Go installed. Please use Go version 1.13 or later. We use the gc
+toolchain for development, which you can get from the <a href="https://golang.org/doc/install">Go downloads page</a>.</p>
+
+<p>go-pod is a Go module, and uses the <a href="https://github.com/golang/go/wiki/Modules">Go modules system</a> to manage
+dependencies. Using <code class="language-plaintext highlighter-rouge">GOPATH</code> is not required to build go-pod.</p>
+
+<h3 id="building-executables">Building Executables</h3>
+
+<p>Switch to the go-pod repository root directory.</p>
+
+<p>You can build all code using the go tool, placing the resulting binary in <code class="language-plaintext highlighter-rouge">$GOPATH/bin</code>.</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>go install -v ./...
+</code></pre></div></div>
+
+<p>go-pod exectuables can be built individually. To build just gpod, use:</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>go install -v ./cmd/gpod
+</code></pre></div></div>
+
+<p>If you want to compile gpod for an architecture that differs from your host, please
+consult our <a href="./Cross-Compiling-Gpod">cross compilation guide</a>.</p>
+
+<h3 id="testing">Testing</h3>
+
+<p>Testing a package:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>go test -v ./pod
+</code></pre></div></div>
+
+<p>Running an individual test:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>go test -v ./pod -run TestMethod
+</code></pre></div></div>
+
+<p><strong>Note</strong>: here all tests with prefix <em>TestMethod</em> will be run, so if you got TestMethod,
+TestMethod1, then both tests will run.</p>
+
+<p>Running benchmarks, eg.:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>go test -v -bench . -run BenchmarkJoin
+</code></pre></div></div>
+
+<p>For more information, see the <a href="https://golang.org/cmd/go/#hdr-Testing_flags">go test flags</a> documentation.</p>
+
+<h3 id="getting-stack-traces">Getting Stack Traces</h3>
+
+<p>If <code class="language-plaintext highlighter-rouge">gpod</code> is started with the <code class="language-plaintext highlighter-rouge">--pprof</code> option, a debugging HTTP server is made available
+on port 6060. You can bring up <a href="http://localhost:6060/debug/pprof">http://localhost:6060/debug/pprof</a> to see the heap,
+running routines etc. By clicking “full goroutine stack dump” you can generate a trace
+that is useful for debugging.</p>
+
+<p>Note that if you run multiple instances of <code class="language-plaintext highlighter-rouge">gpod</code>, this port will only work for the first
+instance that was launched. If you want to generate stacktraces for these other instances,
+you need to start them up choosing an alternative pprof port. Make sure you are
+redirecting stderr to a logfile.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>gpod -port=30300 -verbosity 5 --pprof --pprof.port 6060 2&gt;&gt; /tmp/00.glog
+gpod -port=30301 -verbosity 5 --pprof --pprof.port 6061 2&gt;&gt; /tmp/01.glog
+gpod -port=30302 -verbosity 5 --pprof --pprof.port 6062 2&gt;&gt; /tmp/02.glog
+</code></pre></div></div>
+
+<p>Alternatively if you want to kill the clients (in case they hang or stalled syncing, etc)
+and have the stacktrace too, you can use the <code class="language-plaintext highlighter-rouge">-QUIT</code> signal with <code class="language-plaintext highlighter-rouge">kill</code>:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>killall -QUIT gpod
+</code></pre></div></div>
+
+<p>This will dump stack traces for each instance to their respective log file.</p>
+
+
+    </div>
