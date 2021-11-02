@@ -20,7 +20,6 @@ The password must be at least 10 characters.</p>
 <div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code>clef init
 </code></pre></div></div>
 
-<p><img src="https://geth.ethereum.org/static/images/clef-init.gif" alt="Clef init command"></p>
 
 <h2 id="create-accounts">Create accounts</h2>
 
@@ -157,7 +156,7 @@ this syntax:</p>
 
 <div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-X</span> POST http://&lt;gpod_IP_ADDRESS&gt;:8545 <span class="se"></span>
 &nbsp; &nbsp; <span class="nt">-H</span> <span class="s2">"Content-Type: application/json"</span> <span class="se"></span>
-&nbsp; &nbsp;--data <span class="s1">'{"jsonrpc":"2.0", "method":"eth_getBalance", "params":["&lt;ADDRESS_1&gt;","latest"], "id":1}'</span>
+&nbsp; &nbsp;--data <span class="s1">'{"jsonrpc":"2.0", "method":"pod_getBalance", "params":["&lt;ADDRESS_1&gt;","latest"], "id":1}'</span>
 </code></pre></div></div>
 
 <p>Getting the balance of an account does not require a signed transaction, so Gnum returns the value without invoking
@@ -169,7 +168,7 @@ Clef. Note that the value returned is in hexadecimal and WEI. To get the NUM val
 
 <div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-X</span> POST http://&lt;gpod_IP_ADDRESS&gt;:8545 <span class="se"></span>
 &nbsp; &nbsp; <span class="nt">-H</span> <span class="s2">"Content-Type: application/json"</span> <span class="se"></span>
-&nbsp; &nbsp;--data <span class="s1">'{"jsonrpc":"2.0", "method":"eth_sendTransaction", "params":[{"from": "&lt;ADDRESS_1&gt;","to": "&lt;ADDRESS_2&gt;","value": "0x9184e72a"}], "id":1}'</span>
+&nbsp; &nbsp;--data <span class="s1">'{"jsonrpc":"2.0", "method":"pod_sendTransaction", "params":[{"from": "&lt;ADDRESS_1&gt;","to": "&lt;ADDRESS_2&gt;","value": "0x9184e72a"}], "id":1}'</span>
 </code></pre></div></div>
 
 <p>This action does require signing, so Clef prompts you to approve it, and if you do,
@@ -180,7 +179,7 @@ Gnum proceeds with the transaction.</p>
 
 <div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-X</span> POST http://&lt;gpod_IP_ADDRESS&gt;:8545 <span class="se"></span>
 &nbsp; &nbsp; <span class="nt">-H</span> <span class="s2">"Content-Type: application/json"</span> <span class="se"></span>
-&nbsp; &nbsp; <span class="nt">--data</span> <span class="s1">'{"jsonrpc":"2.0", "method":"eth_getBalance", "params":["&lt;ADDRESS_2&gt;","latest"], "id":1}'</span>
+&nbsp; &nbsp; <span class="nt">--data</span> <span class="s1">'{"jsonrpc":"2.0", "method":"pod_getBalance", "params":["&lt;ADDRESS_2&gt;","latest"], "id":1}'</span>
 </code></pre></div></div>
 
     </div>
