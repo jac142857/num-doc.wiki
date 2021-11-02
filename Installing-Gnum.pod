@@ -10,23 +10,11 @@ prefer. A list of stable releases can be found <a href="https://github.com/ether
 <ul id="markdown-toc">
   <li><a href="#updating-gnum" id="markdown-toc-updating-gnum">Updating gnum</a></li>
   <li><a href="#install-from-a-package-manager" id="markdown-toc-install-from-a-package-manager">Install from a package manager</a>    <ul>
-      <li><a href="#install-on-macos-via-homebrew" id="markdown-toc-install-on-macos-via-homebrew">Install on macOS via Homebrew</a></li>
       <li><a href="#install-on-ubuntu-via-ppas" id="markdown-toc-install-on-ubuntu-via-ppas">Install on Ubuntu via PPAs</a></li>
       <li><a href="#install-on-windows" id="markdown-toc-install-on-windows">Install on Windows</a></li>
-      <li><a href="#install-on-freebsd-via-pkg" id="markdown-toc-install-on-freebsd-via-pkg">Install on FreeBSD via pkg</a></li>
-      <li><a href="#install-on-freebsd-via-ports" id="markdown-toc-install-on-freebsd-via-ports">Install on FreeBSD via ports</a></li>
-      <li><a href="#install-on-arch-linux-via-pacman" id="markdown-toc-install-on-arch-linux-via-pacman">Install on Arch Linux via <code class="language-plaintext highlighter-rouge">pacman</code></a></li>
     </ul>
   </li>
-  <li><a href="#download-standalone-bundle" id="markdown-toc-download-standalone-bundle">Download standalone bundle</a></li>
-  <li><a href="#run-inside-docker-container" id="markdown-toc-run-inside-docker-container">Run inside Docker container</a></li>
-  <li><a href="#build-go-ethereum-from-source-code" id="markdown-toc-build-go-ethereum-from-source-code">Build go-ethereum from source code</a>    <ul>
-      <li><a href="#most-linux-systems-and-macos" id="markdown-toc-most-linux-systems-and-macos">Most Linux systems and macOS</a></li>
-      <li><a href="#windows" id="markdown-toc-windows">Windows</a></li>
-      <li><a href="#freebsd" id="markdown-toc-freebsd">FreeBSD</a></li>
-      <li><a href="#building-without-a-go-workflow" id="markdown-toc-building-without-a-go-workflow">Building without a Go workflow</a></li>
-    </ul>
-  </li>
+  
 </ul>
 
 <h2 id="updating-gnum">Updating gnum</h2>
@@ -37,11 +25,6 @@ automatically use the data of your old node and sync the latest blocks that were
 since you shutdown the old software.</p>
 
 <h2 id="install-from-a-package-manager">Install from a package manager</h2>
-
-<h3 id="install-on-macos-via-homebrew">Install on macOS via Homebrew</h3>
-
-<p>The easiest way to install go-ethereum is to use our Homebrew tap. If you don’t have
-Homebrew, <a href="https://brew.sh/">install it first</a>.</p>
 
 <p>Run the following commands to add the tap and install <code class="language-plaintext highlighter-rouge">gnum</code>:</p>
 
