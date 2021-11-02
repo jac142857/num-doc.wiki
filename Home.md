@@ -3,16 +3,16 @@
 * [Home](./)
 
 ### Getting Started
-* [Getting Started with Geth](./Getting-Started-with-Geth)
+* [Getting Started with Gnum](./Getting-Started-with-Gnum)
 * [Dev mode](./Dev-mode)
 * [Private Network Tutorial](./Private-Network-Tutorial)
 
 ### Install and Build
-* [Installing Geth](./Installing-Geth)
+* [Installing Gnum](./Installing-Gnum)
 * [Backup & Restore](./Backup-&-Restore)
-* [Cross-Compiling Geth](./Cross-Compiling-Geth)
+* [Cross-Compiling Gnum](./Cross-Compiling-Gnum)
 
-### Using Geth
+### Using Gnum
 * [Command‐line Options](./Command%E2%80%90line-Options)
 * [Connecting To The Network](./Connecting-To-The-Network)
 * [JavaScript Console](./JavaScript-Console)
@@ -43,7 +43,7 @@
 * [personal Namespace](./personal-Namespace)
 * [txpool Namespace](./txpool-Namespace)
 
-### For Geth Developers
+### For Gnum Developers
 * [Developer Guide](./Developer-Guide)
 * [Code Review Guidelines](./Code-Review-Guidelines)
 * [Issue Handling Workflow](./Issue-Handling-Workflow)
